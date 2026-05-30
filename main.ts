@@ -221,3 +221,82 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, other) {
     info.changeScoreBy(1)
     music.baDing.play()
 })
+
+function createObstacles() {
+    let type = randint(1, 3)
+    let obstacle: Sprite = null
+
+    if (type == 1) {
+        obstacle = sprites.create(img`
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . f . . . . . . .
+            . . . . . . . f f f . . . . . .
+            . . . . . . f f f f f . . . . .
+            . . . . . f f f f f f f . . . .
+            . . . . f f f f f f f f f . . .
+            . . . f f f f f f f f f f f 1 .
+            . . . f f f f f f f f f f f . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+        `, SpriteKind.Enemy)
+        obstacle.setPosition(160, 110)
+    }
+
+    if (type == 2) {
+        obstacle = sprites.create(img`
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . f . . . . . . .
+            . . . . . . . f . f . . . . . .
+            . . . . . . f . . . f . . . . .
+            . . . . . f . . . . . f . . . .
+            . . . . f . . . . . . . f . . .
+            . . . . f f f f f f f f f . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+        `, SpriteKind.Enemy)
+        obstacle.setPosition(160, 60)
+    }
+
+    if (type ==3) {
+        obstacle = sprites.create(img`
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . f . . . . . . . .
+            . . . . . . f . f . . . . . . .
+            . . . . . f . . . f . . . . . .
+            . . . . f . . . . . f . . . . .
+            . . . f . . . . . . . f . . . .
+            . . . f f f f f f f f f . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+            . . . . . . . . . . . . . . . .
+        `, SpriteKind.Enemy)
+        obstacle.setPosition(160, 85)
+    }
+
+    obstacle.vx = randint(-120, -70)
+    obstacle.setFlag(SpriteFlag.AutoDestroy, true)
+}
+
+// Enemy
+game.onUpdateInterval(2000, function () {
+    createObstacles()
+})
